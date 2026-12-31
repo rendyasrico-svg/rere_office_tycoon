@@ -1,0 +1,68 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;background:#1d2a4d;color:#fff;display:flex;flex-direction:column;max-width:480px;margin:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;justify-content:space-between;gap:6px;padding:8px;font-weight:700;font-size:13px}
+header div{background:#111a33;border:2px solid #4866b5;border-radius:20px;padding:6px 10px;white-space:nowrap}
+#xp{height:6px;background:#111a33}#xp i{display:block;height:100%;background:#62d26f}
+#tasks{padding:6px 10px;font-size:12px;background:#27386a}
+main{flex:1;overflow:auto;background:linear-gradient(#f6a56f 0 70px,#c99064 70px);padding:80px 10px 14px}
+#office{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.desk{height:112px;border:0;border-radius:14px;background:#e9c9a0;box-shadow:0 6px 0 #9a6a45;font:inherit;font-weight:700;color:#3b2718;position:relative;cursor:pointer}
+.desk .p{font-size:34px;display:block}
+.desk small{display:block;font-size:11px}
+.desk b{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#268a45;color:#fff;border-radius:10px;padding:2px 8px;font-size:11px;white-space:nowrap}
+.desk.new{background:transparent;border:3px dashed #6d4a30;box-shadow:none}
+.desk:active,nav button:active{transform:translateY(3px)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
+nav button{font:inherit;font-weight:700;font-size:12px;color:#fff;background:#3656a8;border:0;border-bottom:4px solid #223a78;border-radius:10px;padding:8px 2px;cursor:pointer}
+nav button.no,.desk.no{opacity:.55}
+#msg{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#111a33;border:2px solid #ffc83d;border-radius:12px;padding:12px 16px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s;width:80%;max-width:340px}
+#office{display:block}
+#office svg{width:100%;display:block;cursor:pointer}
+main{background:#25345f;padding:8px 0;display:flex;flex-direction:column;justify-content:center}
+.kerja{animation:kerja .6s ease-in-out infinite alternate}
+.koin{animation:koin 1.4s linear infinite}
+@keyframes kerja{to{transform:translateY(2px)}}
+@keyframes koin{to{transform:translateY(-22px);opacity:0}}
+@keyframes koin{to{transform:translateY(-70px);opacity:0}}
+main{justify-content:flex-start;padding:0}
+main{position:relative;overflow:hidden}
+#office{flex:1;min-height:0}
+#office svg{height:100%}
+#bisu{position:absolute;right:8px;top:8px;font-size:20px;width:40px;height:40px;border:0;border-radius:50%;background:#111a33cc}
+.muncrat{position:fixed;pointer-events:none;font-size:22px;animation:muncrat .6s ease-out forwards}
+@keyframes muncrat{to{transform:translate(var(--x),var(--y));opacity:0}}
+#buka{position:fixed;inset:0;background:#1d2a4df2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px;line-height:1.6}
+#buka button{font:inherit;font-weight:700;font-size:18px;padding:12px 48px;border:0;border-radius:30px;background:#ffc83d;color:#1d2a4d}
+@keyframes kerja{to{transform:translateY(5px)}}
+.koper{position:absolute;left:12%;font-size:44px;background:none;border:0;animation:koper .5s ease-in-out infinite alternate}
+@keyframes koper{to{transform:translateY(-10px) rotate(8deg)}}
+#lift{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+#lift button{width:42px;height:42px;font-size:20px;color:#fff;background:#111a33dd;border:2px solid #4866b5;border-radius:12px}
+#rs{display:none}
+#garis{position:absolute;left:8px;top:8px;width:42px;height:42px;font-size:22px;color:#fff;background:#111a33dd;border:2px solid #4866b5;border-radius:12px}
+#panel{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px}
+#panel[hidden]{display:none}
+#panel div{width:100%;max-width:320px;background:#27386a;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:center}
+#panel button{font:inherit;font-weight:700;color:#fff;background:#3656a8;border:0;border-radius:10px;padding:12px}
+#panel p{font-size:14px;line-height:1.6}
+#panel p:empty{display:none}
+#msg{z-index:5}
+
+/* pas di layar: tidak bisa digeser ke samping atau ter-zoom */
+html,body{width:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{height:100vh;height:100dvh}
+header{gap:4px;padding:6px;font-size:clamp(10px,3.3vw,13px)}
+header div{flex:1 1 auto;min-width:0;padding:5px 4px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+#tasks{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{min-width:0;min-height:0;background:#25345f}
+#office,nav,nav button{min-width:0}
+
+#baris{display:flex;justify-content:space-between;align-items:center;padding:6px 8px}
+#baris #garis,#baris #lift{position:static}
+#baris #lift{flex-direction:row}
+#baris button{width:44px;height:38px}
+main{background:linear-gradient(#dabcaf 50%,#d3b6a6 50%)}
+nav button:nth-last-child(2){grid-column:span 2}
+#panel label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+#panel input[type=range]{width:100%;height:28px;accent-color:#ffc83d}
